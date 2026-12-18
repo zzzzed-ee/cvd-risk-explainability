@@ -10,10 +10,8 @@ This repository follows a standard data science project structure:
 
 ```text
 ├── data/
-│   ├── raw/                 # Original dataset (cardio_train.csv)
-│   └── processed/           # Cleaned data with engineered features
-├── notebooks/               # Jupyter notebooks (e.g., Final_Code_updated.ipynb)
-├── outputs/                 # Exported SHAP plots, ROC curves, and ablation tables
+│   └── raw/                 # Original dataset (cardio_train.csv)
+├── notebooks/               # Analysis notebook (Final_Code.ipynb)
 ├── .gitignore               # Ignored files and directories
 ├── README.md                # Project documentation
 └── requirements.txt         # Required Python libraries
@@ -25,10 +23,10 @@ This repository follows a standard data science project structure:
    * Removed physiologically impossible values (e.g., extreme blood pressure readings, negative values).
    * Engineered practical clinical features, including Age (in years), BMI, and Pulse Pressure.
 2. **Modeling Pipeline:**
-   * **Baseline Model:** Decision Tree Classifier to establish initial predictive performance.
-   * **Advanced Model:** Random Forest Classifier (tuned with `RandomizedSearchCV`) evaluated using Accuracy, ROC-AUC, and Confusion Matrices.
+   * **Baseline Model:** Decision Tree Classifier (max depth 5) to establish initial predictive performance.
+   * **Model Comparison & Tuning:** 5-fold cross-validated comparison of Decision Tree, Logistic Regression, Random Forest (tuned with `RandomizedSearchCV`), and Hist Gradient Boosting, evaluated on an untouched test set using Accuracy, ROC-AUC, Recall, and Confusion Matrices.
 3. **Model Explainability (SHAP & Ablation):**
-   * Features were grouped into three distinct categories: **Immutable Traits** (Age, Gender), **Physiological Vitals** (Blood Pressure, BMI, Cholesterol, Glucose), and **Lifestyle Choices** (Smoking, Alcohol, Activity).
+   * Features were grouped into three distinct categories: **Immutable Traits** (Age, Gender, Height), **Physiological Vitals** (Weight, BMI, Blood Pressure, Pulse Pressure, Cholesterol, Glucose), and **Lifestyle Choices** (Smoking, Alcohol, Activity).
    * Conducted a feature-group ablation study to test the isolated predictive power of each category.
    * Aggregated SHAP values by category to quantify the percentage share of the model's decision-making process driven by each group.
 
@@ -46,7 +44,7 @@ Ensure you have Python 3.8+ installed. The primary libraries used in this projec
 1. Clone this repository:
    ```bash
    git clone https://github.com/zzzzed-ee/cvd-risk-explainability.git
-   cd data-project
+   cd cvd-risk-explainability
    ```
 2. Install the required dependencies:
    ```bash
@@ -59,4 +57,4 @@ Ensure you have Python 3.8+ installed. The primary libraries used in this projec
    ```bash
    jupyter notebook
    ```
-3. Open `notebooks/Final Code.ipynb` and run the cells sequentially to execute the data cleaning, model training, and SHAP visualizations.
+3. Open `notebooks/Final_Code.ipynb` and run the cells sequentially to execute the data cleaning, model training, and SHAP visualizations.

@@ -1,6 +1,17 @@
 # Ignore virtual environments and credentials
 venv/
+.venv/
 .env
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
 
 # Ignore Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
